@@ -1,0 +1,1 @@
+ELEVATE(Energizing Leadership with Enhanced Visibility and Administrative Transformation towards Excellence) is an Open Source Technology Platform by ShikshaLokam. It is aimed to enable and empower educational initiatives and education leadership development across the globe.
