@@ -1,6 +1,6 @@
 # What is integration testing?
 
-Integration testing is a kind of testing in which software modules are logically integrated and tested as a group. A typical software project consists of multiple software modules coded by different programmers. The aim of this level of testing is to find bugs in the interactions of these software modules when they are integrated.
+Integration testing is a kind of testing in which software modules are logically integrated and tested as a group. A typical software project consists of multiple software modules coded by different programmers. This level of testing aims to find bugs in the interactions of these software modules when they are integrated.
 
 ## The approach we took
 
@@ -44,7 +44,7 @@ Any seeding-related function should be inside the data file. It helps us to inse
 
 ### Schema file(responseSchema.js)
 
-Validating the response of the test cases is an important aspect of integration testing. Instead of matching only the status code received, we can do deep assertion checks. Jest has `expect` out of the box. It gives you access to a number of "matchers" that let you validate different things.\
+Validating the response of the test cases is an important aspect of integration testing. Instead of matching only the status code received, we can do deep assertion checks. Jest has `expect` out of the box. It gives you access to several "matchers" that let you validate different things.\
 But we can go further and validate the JSON schema we received, this way we can minimize the chances of missing keys and their data type.
 We use [this](https://github.com/americanexpress/jest-json-schema#readme) package to validate our response schema.
 JSON Schema is nothing but a contract for your JSON document that defines the expected data types and format of each field in the response.
@@ -58,6 +58,19 @@ Use the command to run the integration testing
 ```bash
 npm run test:integration
 ```
+
+## JEST config
+
+Since we're already using jest for our unit testing we can specify the config file that we want to use with integration testing. This can be done using with the help of Jest CLI Options.\
+`jest --verbose ./integration-test --config=integrationJest.config.js --runInBand` this is the actual command hidden in npm run\
+Here the `--verbose` helps us to display individual test results with the test suite hierarchy.\
+`./integration-test` is the path to the test files and it looks for files ending in .spec.js or .test.js by default.\
+`--config=integrationJest.config.js` is the path to a Jest config file specifying how to find and execute tests.\
+`--runInBand` to run all tests serially in the current process.
+
+### setupFilesAfterEnv
+
+In the jest config file, we can have setupFilesAfterEnv which is nothing but a list of paths to modules that run some code to configure or set up the testing framework before each test file in the suite is executed. Here we use it to connect to our database.
 
 ## Tools used:
 
