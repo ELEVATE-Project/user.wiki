@@ -1,7 +1,86 @@
 # What is integration testing?
+
 Integration testing is a kind of testing in which software modules are logically integrated and tested as a group. A typical software project consists of multiple software modules coded by different programmers. The aim of this level of testing is to find bugs in the interactions of these software modules when they are integrated.
+
+## The approach we took
+
+One of the main challenges we faced while adding integration testing was the interdependencies of microservices. The solution to this was running the test cases inside a docker container, this way we eliminate the dependency issues and provides a clean environment each time the test is run.\
+The testing framework we choose is **[JEST](https://jestjs.io/)**. It works out of the box and it primarily focuses on simplicity.\
+**[SuperTest](https://github.com/visionmedia/supertest#readme)** was used for the HTTP assertions. It extends another library called superagent, a JavaScript HTTP client for Node.js and the browser. We can use SuperTest as a standalone library or with our testing framework Jest.
+
+## File structure
+
+Inside the test, we have a folder for each controller. Each has 3 files.
+For example, the account controller has accountData.js,account.spec.js, and responseSchema.js.
+
+```bash
+.
+├── account
+│ ├── accountData.js
+│ ├── account.spec.js
+│ └── responseSchema.js
+├── commonTests.js
+...
+
+```
+
+### Test file(\*\*.spec.js)
+
+The actual test cases are in the account.spec.js file.\
+`describe` breaks your test suite into components. Depending on your test strategy, you might have a describe for each function in your class, each module of your plugin, or each user-facing piece of functionality.\
+`it` is where you perform individual tests. You should be able to describe each test like a little sentence, such as "/user/v1/account /create". You shouldn't be able to subdivide tests further-- if you feel like you need to, use describe instead.
+
+```bash
+describe("/user/v1/account", function () {
+  it("/create", async () => {});
+  it("/login", async () => {});
+  it("/verifyMentor", async () => {});
+});
+```
+
+### Data file(\*\*Data.js)
+
+Any seeding-related function should be inside the data file. It helps us to insert required data into the DB directly. This is useful since we will be running our tests in a sandboxed environment.
+
+### Schema file(responseSchema.js)
+
+Validating the response of the test cases is an important aspect of integration testing. Instead of matching only the status code received, we can do deep assertion checks. Jest has `expect` out of the box. It gives you access to a number of "matchers" that let you validate different things.\
+But we can go further and validate the JSON schema we received, this way we can minimize the chances of missing keys and their data type.
+We use [this](https://github.com/americanexpress/jest-json-schema#readme) package to validate our response schema.
+JSON Schema is nothing but a contract for your JSON document that defines the expected data types and format of each field in the response.
+[JSON schema generator](https://www.liquid-technologies.com/online-json-to-schema-converter) is a handy tool to generate the JSON schema.
+So in responseSchema.js, we store all the expected response JSON schema which we use to validate the actual response we get from the test.
+
+## To run the integration testing:
+
+Use the command to run the integration testing
+
+```bash
+npm run test:integration
+```
+
 ## Tools used:
 
+<a href="https://fakerjs.dev/">
+  <img src="https://fakerjs.dev/logo.svg" height="80" width="80" />
+</a>
+<a href="https://jestjs.io/">
+  <img
+    src="https://seeklogo.com/images/J/jest-logo-F9901EBBF7-seeklogo.com.png"
+    height="80"
+    width="80"
+  />
+</a>
+<a href="https://github.com/visionmedia/supertest#readme">
+  <img
+    src="https://camo.githubusercontent.com/fcca6a233a54a037861c99ab17d255d215807e6c0fcdce7d16a1a67814ede820/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f6d656469612d702e736c69642e65732f75706c6f6164732f3333383935382f696d616765732f313439363334352f7375706572746573742e706e67"
+    height="80"
+    width="80"
+  />
+</a>
+
+---
 
 # What is unit testing?
-Unit testing may be a  software development process in which the minor testable parts of an application, called units, are individually and independently scrutinized for correct operation. This testing methodology is completed during the development process by the software developers and sometimes QA staff. The objective of unit testing is to isolate written code to test and determine if it works as intended.
+
+Unit testing may be a software development process in which the minor testable parts of an application, called units, are individually and independently scrutinized for correct operation. This testing methodology is completed during the development process by the software developers and sometimes QA staff. The objective of unit testing is to isolate written code to test and determine if it works as intended.
