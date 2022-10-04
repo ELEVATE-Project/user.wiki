@@ -91,13 +91,14 @@ In the jest config file, we can have setupFilesAfterEnv which is nothing but a l
 ## Tools used:
 
 <a href="https://fakerjs.dev/">
-  <img src="https://fakerjs.dev/logo.svg" height="80" width="80" />
+  <img src="https://fakerjs.dev/logo.svg" height="80" width="80" hspace="20"  />
 </a>
 <a href="https://jestjs.io/">
   <img
     src="https://seeklogo.com/images/J/jest-logo-F9901EBBF7-seeklogo.com.png"
     height="80"
     width="80"
+    hspace="20" 
   />
 </a>
 <a href="https://github.com/visionmedia/supertest#readme">
@@ -105,6 +106,7 @@ In the jest config file, we can have setupFilesAfterEnv which is nothing but a l
     src="https://camo.githubusercontent.com/fcca6a233a54a037861c99ab17d255d215807e6c0fcdce7d16a1a67814ede820/68747470733a2f2f73332e616d617a6f6e6177732e636f6d2f6d656469612d702e736c69642e65732f75706c6f6164732f3333383935382f696d616765732f313439363334352f7375706572746573742e706e67"
     height="80"
     width="80"
+    hspace="20" 
   />
 </a>
 
