@@ -51,6 +51,7 @@ await request.post('/user/v1/account/login').send({
 })
 ```
 
+Where `request` is defined as `const request = defaults(supertest(baseURL)) //supertest hits the HTTP server (your app)`.\
 This is an example of the post method where the body is passed via the `.send()`. Other HTTP methods can be used instead of `.post`, headers can be set using `.set`.\
 For more examples and options refer [superagent](https://visionmedia.github.io/superagent/).
 
