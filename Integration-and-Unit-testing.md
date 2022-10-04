@@ -24,11 +24,15 @@ For example, the account controller has accountData.js,account.spec.js, and resp
 
 ```
 
+### CommonTests.js
+
+Almost all of our APIs require authentications so commonTests acts like a helper for all the test cases. When called it creates and logs in with an account returning the user details including the token. Since all API calls need some common headers like `X-auth-token` or `Connection`, we can set these as the default header for all API calls made with superTest, this was implemented with the help of [this](https://github.com/camshaft/superagent-defaults#readme) package.
+
 ### Test file(\*\*.spec.js)
 
 The actual test cases are in the account.spec.js file.\
 `describe` breaks your test suite into components. Depending on your test strategy, you might have a describe for each function in your class, each module of your plugin, or each user-facing piece of functionality.\
-`it` is where you perform individual tests. You should be able to describe each test like a little sentence, such as "/user/v1/account /create". You shouldn't be able to subdivide tests further-- if you feel like you need to, use describe instead.
+`it` is where you perform individual tests. You should be able to describe each test in a little sentence, such as "/user/v1/account /create". You shouldn't be able to subdivide tests further-- if you feel like you need to, use describe instead.
 
 ```bash
 describe("/user/v1/account", function () {
@@ -37,6 +41,18 @@ describe("/user/v1/account", function () {
   it("/verifyMentor", async () => {});
 });
 ```
+
+#### CURD operations using superTest
+
+```bash
+await request.post('/user/v1/account/login').send({
+	email: email,
+	password: password,
+})
+```
+
+This is an example of the post method where the body is passed via the `.send()`. Other HTTP methods can be used instead of `.post`, headers can be set using `.set`.\
+For more examples and options refer [superagent](https://visionmedia.github.io/superagent/).
 
 ### Data file(\*\*Data.js)
 
