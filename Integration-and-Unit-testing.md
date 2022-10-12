@@ -89,6 +89,29 @@ Here the `--verbose` helps us to display individual test results with the test s
 
 In the jest config file, we can have setupFilesAfterEnv which is nothing but a list of paths to modules that run some code to configure or set up the testing framework before each test file in the suite is executed. Here we use it to connect to our database.
 
+## CircleCi integration
+
+To run all the tests we can use CircleCi.CircleCI is a continuous integration and continuous delivery platform that can be used to implement DevOps practices.
+Assuming that you've already connected GitHub with circleci, we can go into the config file located in `../.circleci/config.yml`.By default circleci uses docker containers, since we will be using docker containers to set up the server it better to use a Linux VM, this is to reduce the performance issues that we will face because of running docker inside docker.
+
+```bash
+...
+  build:
+    machine: #Linux machine instead of docker environment
+      image: ubuntu-2004:202111-01
+      docker_layer_caching: true
+...
+```
+
+when the `docker_layer_caching` is set to true circleci will try to cache the docker images, making the test get completed faster.Click [here](https://circleci.com/docs/docker-layer-caching/) to read more. To make the test results available in circleci we can use jest-junit and add
+
+```bash
+      - store_test_results:
+          path: ./dev-ops/report
+```
+
+to the circleci config file to make the test results available after the VM is torn down.
+
 ## Tools used:
 
 <a href="https://fakerjs.dev/">
