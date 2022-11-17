@@ -34,7 +34,7 @@ The actual test cases are in the account.spec.js file.\
 `describe` breaks your test suite into components. Depending on your test strategy, you might have a describe for each function in your class, each module of your plugin, or each user-facing piece of functionality.\
 `it` is where you perform individual tests. You should be able to describe each test in a little sentence, such as "/user/v1/account /create". You shouldn't be able to subdivide tests further-- if you feel like you need to, use describe instead.
 
-```bash
+```js
 describe("/user/v1/account", function () {
   it("/create", async () => {});
   it("/login", async () => {});
@@ -44,7 +44,7 @@ describe("/user/v1/account", function () {
 
 #### CURD operations using superTest
 
-```bash
+```js
 await request.post('/user/v1/account/login').send({
 	email: email,
 	password: password,
